@@ -1,0 +1,48 @@
+---
+import { useTranslations, defaultLang, type Language } from '../i18n/translations';
+
+interface Props {
+  lang: Language;
+  productKey: string;
+  href: string;
+  imageAlt: string;
+  link1Label: string;
+  link1Href: string;
+  link2Label?: string;
+  link2Href?: string;
+}
+
+const { lang, productKey, href, imageAlt, link1Label, link1Href, link2Label, link2Href } = Astro.props;
+const t = useTranslations(lang);
+const product = (t.products as Record<string, { name: string; description: string; features: string[] }>)[productKey];
+const localizedPath = (path: string) => lang === defaultLang ? path : `/${lang}${path}`;
+if (!product) return null;
+---
+
+<article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow group">
+  <a href={localizedPath(href)} class="block aspect-[4/3] overflow-hidden bg-gray-100">
+    <div class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+      <span class="text-5xl">{imageAlt === 'powder' ? '🎨' : imageAlt === 'cnc' ? '⚙️' : imageAlt === 'laser' ? '🔬' : imageAlt === 'hologram' ? '🌀' : imageAlt === 'marble' ? '🪨' : imageAlt === 'stone' ? '⛰️' : imageAlt === 'tractor' ? '🚜' : '🏗️'}</span>
+    </div>
+  </a>
+  <div class="p-5">
+    <h3 class="font-bold text-lg text-gray-900 mb-2">
+      <a href={localizedPath(href)} class="hover:text-blue-600 transition-colors">{product.name}</a>
+    </h3>
+    <p class="text-sm text-gray-600 mb-3">{product.description}</p>
+    <ul class="space-y-1 mb-4">
+      {product.features.map(feature => (
+        <li class="flex items-start gap-2 text-sm text-gray-600">
+          <svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          {feature}
+        </li>
+      ))}
+    </ul>
+    <div class="flex gap-2">
+      <a href={localizedPath(link1Href)} class="text-sm font-medium text-blue-600 hover:text-blue-800">{link1Label}</a>
+      {link2Label && link2Href && (
+        <a href={localizedPath(link2Href)} class="text-sm font-medium text-gray-500 hover:text-gray-700">{link2Label}</a>
+      )}
+    </div>
+  </div>
+</article>

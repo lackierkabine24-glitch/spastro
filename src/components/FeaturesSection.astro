@@ -1,0 +1,28 @@
+---
+import { useTranslations, type Language } from '../i18n/translations';
+
+const { lang } = Astro.props as { lang: Language };
+const t = useTranslations(lang);
+
+const featData = t.features as Record<string, { heading: string; description: string }>;
+const featureCards = [
+  { icon: '🎯', heading: featData.clearPaths.heading, description: featData.clearPaths.description },
+  { icon: '🌍', heading: featData.internationalSupply.heading, description: featData.internationalSupply.description },
+  { icon: '🔧', heading: featData.technicalGuidance.heading, description: featData.technicalGuidance.description },
+  { icon: '⚡', heading: featData.fastNextStep.heading, description: featData.fastNextStep.description },
+];
+---
+
+<section class="bg-white">
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {featureCards.map(card => (
+        <div class="text-center">
+          <span class="text-3xl">{card.icon}</span>
+          <h3 class="font-semibold text-gray-900 mt-3 mb-2">{card.heading}</h3>
+          <p class="text-sm text-gray-600">{card.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

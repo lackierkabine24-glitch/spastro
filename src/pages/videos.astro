@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLanguageFromURL, useTranslations } from '../i18n/translations';
+
+const url = new URL(Astro.request.url);
+const lang = getLanguageFromURL(url);
+const t = useTranslations(lang);
+---
+
+<Layout title={t.pages.videos.title} description={t.pages.videos.description}>
+  <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t.pages.videos.heading}</h1>
+      <p class="text-xl text-blue-100">{t.pages.videos.description}</p>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-gray-500 font-medium">{t.products.powderCoatingMachine.name}</p>
+          <p class="text-sm text-gray-400">Video demonstration</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-gray-500 font-medium">{t.products.cncNewUsed.name}</p>
+          <p class="text-sm text-gray-400">Video walkthrough</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-gray-500 font-medium">{t.products.fiberLaser.name}</p>
+          <p class="text-sm text-gray-400">Operation demo</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-gray-500 font-medium">{t.products.miniTractor.name}</p>
+          <p class="text-sm text-gray-400">Field demonstration</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="text-gray-600">More videos available on request. Contact us for specific product demonstrations.</p>
+    </div>
+  </section>
+</Layout>

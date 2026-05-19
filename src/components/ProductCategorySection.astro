@@ -1,0 +1,77 @@
+---
+import { useTranslations, defaultLang, type Language } from '../i18n/translations';
+import ProductCard from './ProductCard.astro';
+
+const { lang } = Astro.props as { lang: Language };
+const t = useTranslations(lang);
+const localizedPath = (path: string) => lang === defaultLang ? path : `/${lang}${path}`;
+---
+
+<section id="product-categories" class="bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t.chooseCategory.heading}</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">{t.chooseCategory.description}</p>
+    </div>
+
+    <!-- Powder Coating -->
+    <div id="powder-coating" class="mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">{t.productCategories.powderCoating}</h2>
+        <a href={localizedPath('/powdercoat-equipment')} class="text-sm font-medium text-blue-600 hover:text-blue-800">
+          {t.productCategories.viewAll} →
+        </a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ProductCard lang={lang} productKey="powderCoatingMachine" href="/powdercoat-equipment" imageAlt="powder" link1Label={t.products.powderCoatingMachine.visitPage} link1Href="/powdercoat-equipment" link2Label={t.products.powderCoatingMachine.videos} link2Href="/videos" />
+        <ProductCard lang={lang} productKey="enamelLine" href="/enamel-powdercoat" imageAlt="powder" link1Label={t.products.enamelLine.visitPage} link1Href="/enamel-powdercoat" link2Label={t.products.enamelLine.askUs} link2Href="/contact" />
+        <ProductCard lang={lang} productKey="aluminiumProfiles" href="/powdercoat-aluminium-profiles" imageAlt="powder" link1Label={t.products.aluminiumProfiles.visitPage} link1Href="/powdercoat-aluminium-profiles" link2Label={t.products.aluminiumProfiles.videos} link2Href="/videos" />
+      </div>
+    </div>
+
+    <!-- CNC Machines -->
+    <div id="cnc-machines" class="mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">{t.productCategories.cncMachines}</h2>
+        <a href={localizedPath('/cnc-machine-supplier')} class="text-sm font-medium text-blue-600 hover:text-blue-800">
+          {t.productCategories.viewAll} →
+        </a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ProductCard lang={lang} productKey="cncNewUsed" href="/cnc-machine-supplier" imageAlt="cnc" link1Label={t.products.cncNewUsed.newMachines} link1Href="/cnc-machine-supplier" link2Label={t.products.cncNewUsed.usedMachines} link2Href="/used-machines" />
+        <ProductCard lang={lang} productKey="fiberLaser" href="/fiber-laser" imageAlt="laser" link1Label={t.products.fiberLaser.visitPage} link1Href="/fiber-laser" link2Label={t.products.fiberLaser.safetyInfo} link2Href="/fiber-laser" />
+        <ProductCard lang={lang} productKey="holographicFan" href="/holographic-fan-display" imageAlt="hologram" link1Label={t.products.holographicFan.visitPage} link1Href="/holographic-fan-display" link2Label={t.products.holographicFan.learnMore} link2Href="/holographic-fan-display" />
+      </div>
+    </div>
+
+    <!-- Marble & Limestone -->
+    <div id="stone-products" class="mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">{t.productCategories.marble}</h2>
+        <a href={localizedPath('/polished-marble')} class="text-sm font-medium text-blue-600 hover:text-blue-800">
+          {t.productCategories.viewAll} →
+        </a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ProductCard lang={lang} productKey="marbleHDPrint" href="/marble-wall-panel" imageAlt="marble" link1Label={t.products.marbleHDPrint.visitPage} link1Href="/marble-wall-panel" link2Label={t.products.marbleHDPrint.askUs} link2Href="/marble-wall-panel" />
+        <ProductCard lang={lang} productKey="polishedMarble" href="/polished-marble" imageAlt="marble" link1Label={t.products.polishedMarble.visitPage} link1Href="/polished-marble" link2Label={t.products.polishedMarble.askUs} link2Href="/contact" />
+        <ProductCard lang={lang} productKey="limestone" href="/lime-stone" imageAlt="stone" link1Label={t.products.limestone.visitPage} link1Href="/lime-stone" link2Label={t.products.limestone.askUs} link2Href="/contact" />
+      </div>
+    </div>
+
+    <!-- Compact Tractors -->
+    <div id="compact-tractors" class="mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">{t.productCategories.tractors}</h2>
+        <a href={localizedPath('/mini-tractor')} class="text-sm font-medium text-blue-600 hover:text-blue-800">
+          {t.productCategories.viewAll} →
+        </a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ProductCard lang={lang} productKey="miniTractor" href="/mini-tractor" imageAlt="tractor" link1Label={t.products.miniTractor.visitPage} link1Href="/mini-tractor" link2Label={t.products.miniTractor.askUs} link2Href="/mini-tractor" />
+        <ProductCard lang={lang} productKey="compactPickup" href="/mini-tractor" imageAlt="tractor" link1Label={t.products.compactPickup.visitPage} link1Href="/mini-tractor" link2Label={t.products.compactPickup.askUs} link2Href="/contact" />
+        <ProductCard lang={lang} productKey="compactTractor" href="/mini-tractor" imageAlt="tractor" link1Label={t.products.compactTractor.visitPage} link1Href="/mini-tractor" link2Label={t.products.compactTractor.askUs} link2Href="/contact" />
+      </div>
+    </div>
+  </div>
+</section>

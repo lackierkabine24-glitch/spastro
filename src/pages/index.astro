@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import StartHereSection from '../components/StartHereSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import ProductCategorySection from '../components/ProductCategorySection.astro';
+import WhyChooseSection from '../components/WhyChooseSection.astro';
+import { getLanguageFromURL } from '../i18n/translations';
+
+const url = new URL(Astro.request.url);
+const lang = getLanguageFromURL(url);
+---
+
+<Layout>
+  <HeroSection lang={lang} />
+  <StartHereSection lang={lang} />
+  <FeaturesSection lang={lang} />
+  <ProductCategorySection lang={lang} />
+  <WhyChooseSection lang={lang} />
+</Layout>

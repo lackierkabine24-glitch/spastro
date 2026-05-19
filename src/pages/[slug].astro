@@ -1,0 +1,406 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLanguageFromURL, useTranslations, defaultLang } from '../i18n/translations';
+
+export async function getStaticPaths() {
+  const slugs = [
+    'powder-coating-machine', 'automated',
+    'powder-coating-oven', 'enamel-powdercoat', 'mdf-powder-coating-line',
+    'powdercoat-aluminium-profiles', 'get-started-powder-coating',
+    'cnc-machine-supplier', 'used-machines', 'fiber-laser', 'cnc-milling-machines',
+    'lathe-machine-supplier', 'aluminium-profile-machining-center-axis',
+    'grinding-machines', 'cnc-router', 'edge-banding', 'holographic-fan-display',
+    'polished-marble', 'polished-marble2', 'marble-wall-panel', 'lime-stone',
+    'mini-tractor', 'dubai-rak-flat-finder', 'manufacturer-price-offer',
+    'industrial-equipment-supplier',
+  ];
+  return slugs.map(slug => ({ params: { slug } }));
+}
+
+interface ProductPageData {
+  slug: string;
+  productKey: string;
+  emoji: string;
+  relatedLinks: { label: string; productKey: string; slug: string }[];
+  specs: { label: string; value: string }[];
+}
+
+const productData: Record<string, ProductPageData> = {
+  'enamel-powdercoat': {
+    slug: 'enamel-powdercoat',
+    productKey: 'enamelLine',
+    emoji: '🔥',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Enamel powder coating line' },
+      { label: 'Temperature', value: 'High-temperature furnace (enamel grade)' },
+      { label: 'Application', value: 'Bakeware, appliances, industrial parts' },
+      { label: 'Features', value: 'Heat-resistant, acid-resistant coating' },
+    ],
+  },
+  'powdercoat-aluminium-profiles': {
+    slug: 'powdercoat-aluminium-profiles',
+    productKey: 'aluminiumProfiles',
+    emoji: '🏗️',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Automated aluminium profile coating line' },
+      { label: 'Capacity', value: 'High-volume production' },
+      { label: 'Automation', value: 'Fully automated for consistent quality' },
+      { label: 'Space', value: 'Efficient floor space utilization' },
+    ],
+  },
+  'automated': {
+    slug: 'automated',
+    productKey: 'automatedLine',
+    emoji: '🤖',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Automatic powder coating line' },
+      { label: 'Service', value: 'Design, build, install, train' },
+      { label: 'Applications', value: 'Heavy parts, aluminium profiles, compact systems' },
+      { label: 'Benefits', value: 'Up to 30% higher production, lower powder consumption' },
+    ],
+  },
+  'powder-coating-oven': {
+    slug: 'powder-coating-oven',
+    productKey: 'powderOven',
+    emoji: '🔥',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Powder coating curing ovens' },
+      { label: 'Types', value: 'Convection, infrared (IR), combination' },
+      { label: 'Temperature', value: '300-450°F (149-232°C)' },
+      { label: 'Energy', value: '15-50 kW depending on size' },
+    ],
+  },
+  'mdf-powder-coating-line': {
+    slug: 'mdf-powder-coating-line',
+    productKey: 'mdfPowderLine',
+    emoji: '🪑',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'MDF powder coating line' },
+      { label: 'Process', value: '20-minute cycle, 4-step process' },
+      { label: 'Benefits', value: 'VOC-free, no edge banding needed' },
+      { label: 'Applications', value: 'Kitchen cabinets, office furniture, panels' },
+    ],
+  },
+  'powdercoat-aluminium-profiles': {
+    slug: 'powdercoat-aluminium-profiles',
+    productKey: 'aluminiumProfiles',
+    emoji: '🏗️',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Automated aluminium profile coating line' },
+      { label: 'Capacity', value: 'High-volume production' },
+      { label: 'Automation', value: 'Fully automated for consistent quality' },
+      { label: 'Space', value: 'Efficient floor space utilization' },
+    ],
+  },
+  'get-started-powder-coating': {
+    slug: 'get-started-powder-coating',
+    productKey: 'powderCoatingGuide',
+    emoji: '📘',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Powder coating equipment guide' },
+      { label: 'Content', value: 'Complete guide: process, equipment, buying tips' },
+      { label: 'Includes', value: 'Cost estimator, maintenance tips, troubleshooting' },
+      { label: 'Audience', value: 'New buyers and experienced operators' },
+    ],
+  },
+  'powder-coating-machine': {
+    slug: 'powder-coating-machine',
+    productKey: 'powderCoatingMachine',
+    emoji: '🎨',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Powder coating machine — turnkey system' },
+      { label: 'Components', value: 'Spray guns, booth, curing oven' },
+      { label: 'Application', value: 'Metal parts, automotive, industrial' },
+      { label: 'Support', value: 'Installation, training, videos available' },
+    ],
+  },
+  'cnc-machine-supplier': {
+    slug: 'cnc-machine-supplier',
+    productKey: 'cncNewUsed',
+    emoji: '⚙️',
+    relatedLinks: [
+      { label: 'fiberLaser', productKey: 'fiberLaser', slug: 'fiber-laser' },
+      { label: 'cncMilling', productKey: 'cncMilling', slug: 'cnc-milling-machines' },
+      { label: 'latheMachine', productKey: 'latheMachine', slug: 'lathe-machine-supplier' },
+      { label: 'cncRouter', productKey: 'cncRouter', slug: 'cnc-router' },
+    ],
+    specs: [
+      { label: 'Type', value: 'New & used CNC machines' },
+      { label: 'Availability', value: 'New models and weekly used inventory' },
+      { label: 'Region', value: 'GCC (UAE, Saudi, Qatar, Kuwait, Oman, Bahrain)' },
+      { label: 'Support', value: 'Installation, startup, transport assistance' },
+    ],
+  },
+  'used-machines': {
+    slug: 'used-machines',
+    productKey: 'cncNewUsed',
+    emoji: '🔄',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Used CNC machines' },
+      { label: 'Condition', value: 'Thoroughly inspected and tested' },
+      { label: 'Pricing', value: 'Competitive, cost-effective options' },
+      { label: 'Logistics', value: 'Transport support across GCC' },
+    ],
+  },
+  'fiber-laser': {
+    slug: 'fiber-laser',
+    productKey: 'fiberLaser',
+    emoji: '🔬',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Portable fiber laser welding machine' },
+      { label: 'Speed', value: 'Up to 5x faster than traditional welding' },
+      { label: 'Portability', value: 'Mobile design for on-site and outdoor use' },
+      { label: 'Safety', value: 'Safety features and training included' },
+    ],
+  },
+  'cnc-milling-machines': {
+    slug: 'cnc-milling-machines',
+    productKey: 'cncMilling',
+    emoji: '🔩',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'CNC milling machines' },
+      { label: 'Capability', value: '3 / 4 / 5-axis machining' },
+      { label: 'Application', value: 'Complex parts, precision machining, production' },
+      { label: 'Support', value: 'Installation, training, spare parts' },
+    ],
+  },
+  'lathe-machine-supplier': {
+    slug: 'lathe-machine-supplier',
+    productKey: 'latheMachine',
+    emoji: '🔧',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'CNC lathe machines' },
+      { label: 'Capacity', value: 'Max turning diameter: 300mm' },
+      { label: 'Application', value: 'Cylindrical parts, shafts, turning workflows' },
+      { label: 'Features', value: 'High-speed spindle, automatic tool changer' },
+    ],
+  },
+  'aluminium-profile-machining-center-axis': {
+    slug: 'aluminium-profile-machining-center-axis',
+    productKey: 'aluminiumProfileMachining',
+    emoji: '🏭',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: '5-axis aluminium profile machining center' },
+      { label: 'Application', value: 'Windows, doors, profile processing' },
+      { label: 'Axes', value: '3 / 4 / 5-axis configurations' },
+      { label: 'Support', value: 'GCC delivery and startup assistance' },
+    ],
+  },
+  'grinding-machines': {
+    slug: 'grinding-machines',
+    productKey: 'grindingMachine',
+    emoji: '🪚',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Grinding, drilling & metalworking machines' },
+      { label: 'Equipment', value: 'Grinding, drilling, boring, presses' },
+      { label: 'Application', value: 'Finishing, metal processing, production support' },
+      { label: 'Support', value: 'Spare parts and service available' },
+    ],
+  },
+  'cnc-router': {
+    slug: 'cnc-router',
+    productKey: 'cncRouter',
+    emoji: '🪵',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'CNC router machines' },
+      { label: 'Application', value: 'Woodworking, signage, panel cutting, engraving' },
+      { label: 'Materials', value: 'Wood, plastics, composites' },
+      { label: 'Support', value: 'UAE and GCC delivery, photos and price guidance' },
+    ],
+  },
+  'edge-banding': {
+    slug: 'edge-banding',
+    productKey: 'edgeBanding',
+    emoji: '📐',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Edge banding machines' },
+      { label: 'Application', value: 'Furniture manufacturing, panel processing' },
+      { label: 'Features', value: 'Precision edge application, automated feed' },
+      { label: 'Support', value: 'Installation and training available' },
+    ],
+  },
+  'holographic-fan-display': {
+    slug: 'holographic-fan-display',
+    productKey: 'holographicFan',
+    emoji: '🌀',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: '3D hologram fan display' },
+      { label: 'Resolution', value: 'High-definition 3D visuals' },
+      { label: 'Usage', value: 'Retail, exhibitions, events, advertising' },
+      { label: 'Setup', value: 'Easy installation and content management' },
+    ],
+  },
+  'polished-marble': {
+    slug: 'polished-marble',
+    productKey: 'polishedMarble',
+    emoji: '🪨',
+    relatedLinks: [
+      { label: 'marbleHDPrint', productKey: 'marbleHDPrint', slug: 'marble-wall-panel' },
+      { label: 'limestone', productKey: 'limestone', slug: 'lime-stone' },
+    ],
+    specs: [
+      { label: 'Type', value: 'Natural and artificial polished marble' },
+      { label: 'Colors', value: 'Multiple color options available' },
+      { label: 'Application', value: 'Residential and commercial projects' },
+      { label: 'Availability', value: 'Variety information on request' },
+    ],
+  },
+  'polished-marble2': {
+    slug: 'polished-marble2',
+    productKey: 'polishedMarble',
+    emoji: '🪨',
+    relatedLinks: [
+      { label: 'marbleHDPrint', productKey: 'marbleHDPrint', slug: 'marble-wall-panel' },
+      { label: 'limestone', productKey: 'limestone', slug: 'lime-stone' },
+    ],
+    specs: [
+      { label: 'Type', value: 'Natural and artificial polished marble' },
+      { label: 'Colors', value: 'Multiple color options available' },
+      { label: 'Application', value: 'Residential and commercial projects' },
+      { label: 'Availability', value: 'Variety information on request' },
+    ],
+  },
+  'marble-wall-panel': {
+    slug: 'marble-wall-panel',
+    productKey: 'marbleHDPrint',
+    emoji: '🧱',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Marble HD print tile / wall panel' },
+      { label: 'Material', value: 'Non-plastic finish, ultra-lightweight' },
+      { label: 'Application', value: 'Decorative walls, surfaces, interiors' },
+      { label: 'Design', value: 'High-definition marble print patterns' },
+    ],
+  },
+  'lime-stone': {
+    slug: 'lime-stone',
+    productKey: 'limestone',
+    emoji: '⛰️',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Natural limestone' },
+      { label: 'Application', value: 'Gardens, pools, outdoor landscaping' },
+      { label: 'Finish', value: 'Natural look, durable finish' },
+      { label: 'Sales', value: 'Direct sales available' },
+    ],
+  },
+  'mini-tractor': {
+    slug: 'mini-tractor',
+    productKey: 'miniTractor',
+    emoji: '🚜',
+    relatedLinks: [],
+    specs: [
+      { label: 'Brand', value: 'ANKEBOOT' },
+      { label: 'Type', value: 'Mini tractor / compact agricultural machine' },
+      { label: 'Features', value: 'Low fuel consumption, rotary hoe compatible' },
+      { label: 'Application', value: 'Small-scale farming, gardens, under 20 acres' },
+    ],
+  },
+  'dubai-rak-flat-finder': {
+    slug: 'dubai-rak-flat-finder',
+    productKey: 'miniTractor',
+    emoji: '🏠',
+    relatedLinks: [],
+    specs: [
+      { label: 'Service', value: 'Dubai & RAK Flat Finder' },
+      { label: 'Location', value: 'Dubai and Ras Al Khaimah' },
+      { label: 'Type', value: 'Flats and apartments' },
+      { label: 'Contact', value: 'Reach out for current listings' },
+    ],
+  },
+  'videos': {
+    slug: 'videos',
+    productKey: 'powderCoatingMachine',
+    emoji: '📹',
+    relatedLinks: [],
+    specs: [
+      { label: 'Content', value: 'Product demonstration videos' },
+      { label: 'Equipment', value: 'Powder coating, CNC, laser, tractors' },
+      { label: 'Format', value: 'Video demonstrations and walkthroughs' },
+    ],
+  },
+  'manufacturer-price-offer': {
+    slug: 'manufacturer-price-offer',
+    productKey: 'cncNewUsed',
+    emoji: '🏷️',
+    relatedLinks: [],
+    specs: [
+      { label: 'Type', value: 'Manufacturer price offers' },
+      { label: 'Products', value: 'All industrial equipment categories' },
+      { label: 'Contact', value: 'Reach out for current pricing' },
+    ],
+  },
+  'industrial-equipment-supplier': {
+    slug: 'industrial-equipment-supplier',
+    productKey: 'powderCoatingMachine',
+    emoji: '🏭',
+    relatedLinks: [],
+    specs: [
+      { label: 'Supplier', value: 'Industrial equipment' },
+      { label: 'Categories', value: 'Powder coating, CNC, laser, stone, tractors' },
+      { label: 'Region', value: 'USA, UAE, GCC, EU' },
+    ],
+  },
+};
+
+const slug = Astro.params.slug || '';
+const pageData = productData[slug];
+
+if (!pageData) {
+  return Astro.redirect('/404');
+}
+
+const url = new URL(Astro.request.url);
+const lang = getLanguageFromURL(url);
+const t = useTranslations(lang);
+const waUrl = `https://wa.me/971581262774?text=Hello%2C%20I%20am%20interested%20in%20${slug}`;
+
+const product = (t.products as Record<string, { name: string; description: string; features: string[] }>)[pageData.productKey];
+const pageTitle = product ? `${product.name} - Salespeare` : `${slug} - Salespeare`;
+---
+
+<Layout title={pageTitle}>
+  <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-5xl">{pageData.emoji}</span>
+        <div>
+          <p class="text-blue-200 text-sm">Product Category</p>
+          <h1 class="text-3xl md:text-5xl font-bold">{product?.name || slug}</h1>
+        </div>
+      </div>
+      <p class="text-xl text-blue-100 mt-4">{product?.description || ''}</p>
+    </div>
+  </section>
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Overview</h2>
+    <p class="text-gray-600 leading-relaxed mb-6">{product?.description || ''}</p>
+    {product?.features && product.features.length > 0 && (
+      <ul class="space-y-3">
+        {product.features.map(feature => (
+          <li class="flex items-start gap-3">
+            <span class="text-green-500">✓</span>
+            <span class="text-gray-700">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>

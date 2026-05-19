@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLanguageFromURL, useTranslations } from '../i18n/translations';
+
+const url = new URL(Astro.request.url);
+const lang = getLanguageFromURL(url);
+const t = useTranslations(lang);
+const waUrl = 'https://wa.me/971581262774?text=Hello%2C%20I%20am%20interested%20in%20powder%20coating%20booths';
+---
+
+<Layout title={`${t.products.powderBooth.name} - Salespeare`}>
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-4">{t.products.powderBooth.name}</h1>
+      <p class="text-xl text-blue-100 mb-4">{t.products.powderBooth.description}</p>
+      <p class="text-blue-200/80 mb-8">Maximize coating quality, reduce powder loss, and increase productivity with optimized booth designs.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-green-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-400 transition-colors">
+          📲 Get Booth Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="max-w-4xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="bg-blue-50 rounded-xl p-5 text-center">
+        <span class="text-3xl">♻️</span>
+        <p class="font-semibold mt-2">Low Loss</p>
+        <p class="text-sm text-gray-600">Efficient recovery systems</p>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-5 text-center">
+        <span class="text-3xl">🔧</span>
+        <p class="font-semibold mt-2">Flexible</p>
+        <p class="text-sm text-gray-600">Custom booth designs</p>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-5 text-center">
+        <span class="text-3xl">⚡</span>
+        <p class="font-semibold mt-2">Efficient</p>
+        <p class="text-sm text-gray-600">Optimized airflow</p>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-5 text-center">
+        <span class="text-3xl">✅</span>
+        <p class="font-semibold mt-2">Quality</p>
+        <p class="text-sm text-gray-600">Uniform coating</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manual & Fast Color Change Booths -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Manual Booths</h2>
+          <p class="text-gray-600 mb-3">Complete with trolley container and integrated powder reuse system. Ideal for small to medium production environments.</p>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Trolley container for mobility</li>
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Built-in powder recovery</li>
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Simple operation & maintenance</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Fast Color Change Booths</h2>
+          <p class="text-gray-600 mb-3">Cyclone recovery with up to 98% efficiency. Switch colors in minutes for multi-color production lines.</p>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Cyclone separation technology</li>
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> 98% powder recovery rate</li>
+            <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Rapid color change capability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booth Variants Grid -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Booth Variants</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🏪</div>
+        <p class="font-medium text-sm">3 Filters</p>
+        <p class="text-xs text-gray-500">Standard configuration</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🚛</div>
+        <p class="font-medium text-sm">3 Filters Mobile</p>
+        <p class="text-xs text-gray-500">Portable solution</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🏗️</div>
+        <p class="font-medium text-sm">5 Filters</p>
+        <p class="text-xs text-gray-500">High-capacity</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🔄</div>
+        <p class="font-medium text-sm">Repeatable</p>
+        <p class="text-xs text-gray-500">Application booth</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🤖</div>
+        <p class="font-medium text-sm">Auto & Manual</p>
+        <p class="text-xs text-gray-500">Dual-mode</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">⛓️</div>
+        <p class="font-medium text-sm">Chain Conveyor</p>
+        <p class="text-xs text-gray-500">Production line</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🪟</div>
+        <p class="font-medium text-sm">Aluminium Profiles</p>
+        <p class="text-xs text-gray-500">Profile-specific</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🌪️</div>
+        <p class="font-medium text-sm">Cyclone System</p>
+        <p class="text-xs text-gray-500">High recovery</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">📦</div>
+        <p class="font-medium text-sm">Large Workpieces</p>
+        <p class="text-xs text-gray-500">Oversized parts</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">🏠</div>
+        <p class="font-medium text-sm">Powder Chamber</p>
+        <p class="text-xs text-gray-500">Enclosed system</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">⚙️</div>
+        <p class="font-medium text-sm">Semi Automatic</p>
+        <p class="text-xs text-gray-500">Balanced solution</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:shadow-md transition-shadow">
+        <div class="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-3 flex items-center justify-center text-2xl">📏</div>
+        <p class="font-medium text-sm">Custom Size</p>
+        <p class="text-xs text-gray-500">Tailored dimensions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Small Booth Systems -->
+  <section class="bg-blue-50 py-12">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Small Booth Systems</h2>
+      <p class="text-lg text-gray-600 mb-6">Compact powder coating booths for lab testing, small batch production, and startups. Fully functional in a smaller footprint.</p>
+      <div class="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg p-4">
+          <span class="text-2xl">🔬</span>
+          <p class="font-semibold mt-2">Lab Systems</p>
+          <p class="text-sm text-gray-500">R&D and testing</p>
+        </div>
+        <div class="bg-white rounded-lg p-4">
+          <span class="text-2xl">🏭</span>
+          <p class="font-semibold mt-2">Small Batch</p>
+          <p class="text-sm text-gray-500">Low volume production</p>
+        </div>
+        <div class="bg-white rounded-lg p-4">
+          <span class="text-2xl">🚀</span>
+          <p class="font-semibold mt-2">Startup Ready</p>
+          <p class="text-sm text-gray-500">Affordable entry point</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booth Dimensions -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Booth Dimensions</h2>
+    <p class="text-center text-gray-600 mb-8">Custom sizes available on request. Standard configurations to fit most workshop layouts.</p>
+    <div class="overflow-x-auto">
+      <table class="w-full bg-white rounded-xl overflow-hidden shadow-sm">
+        <thead class="bg-blue-600 text-white">
+          <tr>
+            <th class="px-4 py-3 text-left text-sm">Configuration</th>
+            <th class="px-4 py-3 text-left text-sm">Width</th>
+            <th class="px-4 py-3 text-left text-sm">Depth</th>
+            <th class="px-4 py-3 text-left text-sm">Height</th>
+            <th class="px-4 py-3 text-left text-sm">Filters</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-medium">Small / Lab</td><td class="px-4 py-3 text-sm">1.5m</td><td class="px-4 py-3 text-sm">1.2m</td><td class="px-4 py-3 text-sm">2.0m</td><td class="px-4 py-3 text-sm">2-3</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-medium">Standard</td><td class="px-4 py-3 text-sm">2.5m</td><td class="px-4 py-3 text-sm">2.0m</td><td class="px-4 py-3 text-sm">2.2m</td><td class="px-4 py-3 text-sm">3-5</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-medium">Large</td><td class="px-4 py-3 text-sm">4.0m</td><td class="px-4 py-3 text-sm">3.0m</td><td class="px-4 py-3 text-sm">2.5m</td><td class="px-4 py-3 text-sm">5+</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-medium">Heavy Parts</td><td class="px-4 py-3 text-sm">6.0m</td><td class="px-4 py-3 text-sm">4.0m</td><td class="px-4 py-3 text-sm">3.0m</td><td class="px-4 py-3 text-sm">8+</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-medium">Profile Line</td><td class="px-4 py-3 text-sm">2.0m</td><td class="px-4 py-3 text-sm">8.0m</td><td class="px-4 py-3 text-sm">2.2m</td><td class="px-4 py-3 text-sm">6+</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-4">Upgrade Your Powder Coating Booth</h2>
+      <p class="text-lg text-blue-100 mb-8">Get a custom booth designed for your production requirements.</p>
+      <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-green-500 text-white font-semibold px-8 py-4 rounded-lg hover:bg-green-400 transition-colors text-lg shadow-lg">
+        📲 Request Quote
+      </a>
+    </div>
+  </section>
+</Layout>

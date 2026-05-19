@@ -1,0 +1,12 @@
+---
+// Root-level i18n index - handles /de/, /fr/, etc.
+import { languages, defaultLang } from '../../i18n/translations';
+
+export async function getStaticPaths() {
+  return languages
+    .filter(l => l !== defaultLang)
+    .map(lang => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+return Astro.redirect(`/${lang}/industrial-equipment-supplier`);
